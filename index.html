@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 • From May to Forever</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Cinzel Decorative, Cormorant Garamond, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-deep: #070b1a;
+      --bg-mid: #0c132b;
+      --bg-light: #111936;
+      --gold: #f6d38b;
+      --gold-soft: rgba(246, 211, 139, 0.35);
+      --ivory: #f4f1ea;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ivory);
+      background: radial-gradient(circle at 20% 10%, #162247 0%, transparent 45%),
+                  radial-gradient(circle at 80% 40%, #1a1f3d 0%, transparent 50%),
+                  linear-gradient(180deg, #070b1a 0%, #0d1530 50%, #111936 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script-romantic {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+    }
+
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(135deg, #fff6db 0%, #f6d38b 38%, #d49e48 70%, #fce8b3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(246, 211, 139, 0.35));
+    }
+
+    /* Fullscreen Starry Canvas */
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 48, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(246, 211, 139, 0.24);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(246, 211, 139, 0.12);
+    }
+
+    .gold-glow-text {
+      color: var(--gold);
+      text-shadow: 0 0 22px rgba(246, 211, 139, 0.38);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f6d38b 0%, #d4a359 100%);
+      color: #0b1024;
+      box-shadow: 0 0 25px rgba(246, 211, 139, 0.45), 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 36px rgba(246, 211, 139, 0.7), 0 12px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Splash Screen Transition */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(17, 25, 54, 0.88) 0%, rgba(7, 11, 26, 0.94) 100%);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #fireworksCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #splashScreen.hidden-splash {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Timeline Vertical Spine */
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(246, 211, 139, 0.7) 8%,
+        rgba(246, 211, 139, 0.7) 92%,
+        transparent 100%
+      );
+      box-shadow: 0 0 14px rgba(246, 211, 139, 0.45);
+    }
+
+    .star-node {
+      box-shadow: 0 0 0 5px rgba(246, 211, 139, 0.16), 0 0 20px rgba(246, 211, 139, 0.9);
+      animation: pulseNode 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(246, 211, 139, 0.16), 0 0 16px rgba(246, 211, 139, 0.75); }
+      50% { transform: scale(1.18); box-shadow: 0 0 0 9px rgba(246, 211, 139, 0.08), 0 0 28px rgba(246, 211, 139, 1); }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #fbf8f1;
+      padding: 12px 12px 44px 12px;
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), 0 0 24px rgba(246, 211, 139, 0.28);
+      z-index: 10;
+    }
+
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 22px;
+      background: rgba(246, 229, 190, 0.52);
+      backdrop-filter: blur(2px);
+      border-left: 1px dashed rgba(255, 255, 255, 0.3);
+      border-right: 1px dashed rgba(255, 255, 255, 0.3);
+      z-index: 2;
+    }
+
+    /* Boarding Pass Styling */
+    .ticket-card {
+      background: linear-gradient(135deg, rgba(22, 33, 66, 0.9) 0%, rgba(14, 21, 44, 0.95) 100%);
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      position: relative;
+    }
+
+    .ticket-notch {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0a1026;
+      transform: translateY(-50%);
+      border: 1px solid rgba(246, 211, 139, 0.25);
+    }
+
+    .plane-float {
+      animation: floatPlane 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatPlane {
+      0%, 100% { transform: translateX(-6px) translateY(0px); }
+      50% { transform: translateX(6px) translateY(-4px); }
+    }
+
+    /* Candle Flame Flicker */
+    .flame-flicker {
+      animation: flicker 1.6s infinite alternate ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.92; }
+      100% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+    }
+
+    /* Animated Envelope */
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 230px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #1a2448 0%, #101730 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(246, 211, 139, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 12px;
+      height: 88%;
+      background: linear-gradient(180deg, #fdfaf2 0%, #f5eedb 100%);
+      color: #2b241d;
+      border-radius: 10px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, box-shadow 0.9s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #f6d38b 0%, #c8923e 65%, #8f621f 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    .envelope.open .envelope-letter {
+      transform: translateY(-145px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(246, 211, 139, 0.3);
+      z-index: 6;
+    }
+
+    /* Confetti burst canvas */
+    #sparkleBurstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(246, 211, 139, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(246, 211, 139, 0.55);
+    }
+  </style>
+</head>
+<body class="locked antialiased selection:bg-amber-200/30 selection:text-amber-100">
+
+  <!-- Background Animated Starfield Canvas -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Sparkle / Confetti Burst Canvas -->
+  <canvas id="sparkleBurstCanvas"></canvas>
+
+  <!-- 1. OPENING SPLASH SCREEN -->
+  <div id="splashScreen" class="px-6 text-center">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="max-w-2xl mx-auto relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#f6d38b]/35 bg-[#f6d38b]/10 text-[#f6d38b] text-[11px] sm:text-xs tracking-[0.26em] uppercase mb-5 font-cinzel">
+        <span>✦</span>
+        <span>Our Little Universe • 2026</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-script-romantic text-6xl sm:text-7xl md:text-8xl gold-foil-text leading-[1.12] mb-2 py-2">
+        Happy New Year 2027
+      </h1>
+      <p class="font-cinzel text-lg sm:text-2xl tracking-[0.28em] uppercase text-[#f6d38b] mb-6 drop-shadow-[0_0_16px_rgba(246,211,139,0.4)]">
+        My Love
+      </p>
+
+      <div class="glass-card rounded-2xl px-6 py-5 sm:px-8 sm:py-6 max-w-xl mx-auto mb-9 border border-[#f6d38b]/25">
+        <p class="font-serif-display italic text-[#f8eed6] text-base sm:text-xl leading-relaxed">
+          “Naye saal mein kuch naya nahi chahiye mujhe,<br class="hidden sm:inline" />
+          bas wahi purana tumhara pyaar aur saath chahiye.”
+        </p>
+        <div class="flex items-center justify-center gap-3 my-3.5 text-[#f6d38b]/60 text-xs">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-[#f6d38b]/50"></span>
+          <span>✦</span>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-[#f6d38b]/50"></span>
+        </div>
+        <p class="font-serif-display italic text-[#f8eed6] text-base sm:text-xl leading-relaxed">
+          “Chaand ne poocha is saal kya maangoge mujhse,<br class="hidden sm:inline" />
+          maine kaha jo maanga tha, mil gaya tujhse.”
+        </p>
+      </div>
+
+      <button id="openGiftBtn" type="button" class="gold-btn px-9 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide inline-flex items-center gap-2.5 cursor-pointer">
+        <span>Open Your Gift</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="relative z-10">
+
+    <!-- 2. HERO & LIVE "TIME TOGETHER" COUNTER -->
+    <section id="top" class="min-h-screen flex flex-col items-center justify-center px-5 pt-20 pb-16 text-center">
+      <p class="text-[#f6d38b]/85 text-xs sm:text-sm tracking-[0.26em] uppercase mb-4">
+        30 August 2026 → Forever
+      </p>
+
+      <h1 class="font-serif-display text-5xl sm:text-7xl md:text-8xl font-semibold gold-glow-text leading-[1.05] mb-6">
+        From August to Forever
+      </h1>
+
+      <p class="text-[#f4f1ea]/80 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed mb-12">
+        Every mile, every smile, and every memory we made in 2026 — saved here forever as we step into 2027 together.
+      </p>
+
+      <!-- Real-Time Counter -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-2xl mx-auto">
+        <p class="text-xs tracking-[0.22em] uppercase text-[#f6d38b]/90 mb-5">
+          Officially Us Since 30 August 2026
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl bg-[#070b1a]/70 border border-[#f6d38b]/25 py-4 px-2">
+            <div id="countDays" class="font-serif-display text-3xl sm:text-5xl font-bold gold-glow-text">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#f4f1ea]/65 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl bg-[#070b1a]/70 border border-[#f6d38b]/25 py-4 px-2">
+            <div id="countHours" class="font-serif-display text-3xl sm:text-5xl font-bold gold-glow-text">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#f4f1ea]/65 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-[#070b1a]/70 border border-[#f6d38b]/25 py-4 px-2">
+            <div id="countMinutes" class="font-serif-display text-3xl sm:text-5xl font-bold gold-glow-text">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#f4f1ea]/65 mt-1">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-[#070b1a]/70 border border-[#f6d38b]/25 py-4 px-2">
+            <div id="countSeconds" class="font-serif-display text-3xl sm:text-5xl font-bold gold-glow-text">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#f4f1ea]/65 mt-1">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Prompt -->
+      <a href="#journey" class="mt-14 inline-flex flex-col items-center gap-2 text-[#f6d38b]/75 hover:text-[#f6d38b] transition-colors">
+        <span class="text-xs uppercase tracking-[0.22em]">Scroll Our Story</span>
+        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. SCROLL-TRIGGERED ANIMATED JOURNEY TIMELINE -->
+    <section id="journey" class="relative px-4 sm:px-6 lg:px-8 py-20 max-w-6xl mx-auto">
+      <div class="text-center mb-20 reveal-item">
+        <span class="text-[#f6d38b] text-xs tracking-[0.25em] uppercase">Our 2026 Chapters</span>
+        <h2 class="font-serif-display text-4xl sm:text-6xl font-semibold gold-glow-text mt-2">
+          Every Date That Changed Everything
+        </h2>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical Glowing Spine -->
+        <div class="timeline-line left-5 md:left-1/2 md:-translate-x-1/2"></div>
+
+        <!-- MILESTONE 1: 24 May 2026 -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <!-- Center Star Node -->
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Text Card -->
+          <div class="md:text-right md:pr-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-[#c2946a]/40 hover:border-[#f6d38b]/60 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-[#7c5333]/35 text-[#f6d38b] border border-[#c2946a]/40">
+                24 May 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Day 1 • Where It All Started
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                Matching in brown, nervously smiling, and having no idea you were about to become my favorite person.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Polaroid -->
+          <div class="md:pl-8 flex justify-center md:justify-start">
+            <div class="polaroid w-full max-w-sm -rotate-2" data-lightbox-trigger data-caption="Day when it all started">
+              <div class="tape"></div>
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#5d3d28] via-[#8b6240] to-[#3a2518]">
+                <img
+                  id="img-day1"
+                  src="images/day1.png"
+                  alt="Day 1 - 24 May 2026"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <!-- Fallback Artwork -->
+                <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-[#f6d38b]">
+                  <svg class="w-10 h-10 mb-2 opacity-85" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                  <span class="font-serif-display text-lg">24 May • Matching in Brown</span>
+                  <span class="text-[11px] opacity-75 mt-1">Place images/day1.png to display</span>
+                </div>
+                <!-- Subtle Local Preview Camera Icon -->
+                <label title="Preview a local photo" class="preview-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-[#f6d38b] flex items-center justify-center cursor-pointer backdrop-blur-sm border border-[#f6d38b]/30 transition" onclick="event.stopPropagation()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <input type="file" accept="image/*" class="hidden" data-target="img-day1" />
+                </label>
+              </div>
+              <p class="font-handwritten text-2xl text-[#3b2c20] text-center mt-3 leading-none">
+                Day when it all started
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 2: 28 August 2026 (Boarding Pass) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Boarding Pass Visual -->
+          <div class="md:pr-8 order-2 md:order-1 flex justify-center md:justify-end">
+            <div class="ticket-card rounded-2xl p-6 w-full max-w-sm shadow-2xl overflow-hidden">
+              <div class="ticket-notch -left-2.5"></div>
+              <div class="ticket-notch -right-2.5"></div>
+
+              <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-[#f6d38b]/75 mb-5">
+                <span>Boarding Pass</span>
+                <span>Flight • LOVE 28</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 my-3">
+                <div class="text-left">
+                  <div class="font-serif-display text-4xl font-bold gold-glow-text">CCU</div>
+                  <div class="text-[11px] text-[#f4f1ea]/70 mt-0.5">Kolkata</div>
+                </div>
+
+                <div class="flex-1 flex flex-col items-center px-2">
+                  <div class="w-full border-b border-dashed border-[#f6d38b]/45 relative flex justify-center">
+                    <svg class="w-6 h-6 text-[#f6d38b] -mb-3 bg-[#101834] px-0.5 plane-float" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                    </svg>
+                  </div>
+                  <span class="text-[10px] text-[#f6d38b]/70 mt-3 tracking-widest uppercase">1,360 km</span>
+                </div>
+
+                <div class="text-right">
+                  <div class="font-serif-display text-4xl font-bold gold-glow-text">MAA</div>
+                  <div class="text-[11px] text-[#f4f1ea]/70 mt-0.5">Chennai</div>
+                </div>
+              </div>
+
+              <div class="border-t border-dashed border-[#f6d38b]/25 mt-6 pt-3 flex items-center justify-between text-xs text-[#f4f1ea]/75">
+                <span>Date: <strong class="text-[#f6d38b]">28 Aug 2026</strong></span>
+                <span>Seat: <strong class="text-[#f6d38b]">My Heart</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Text Card -->
+          <div class="md:pl-8 order-1 md:order-2">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-[#f6d38b]/15 text-[#f6d38b] border border-[#f6d38b]/30">
+                28 August 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Kolkata → Chennai
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                You travelled all the way from Kolkata to Chennai just to see me. Suddenly, every mile felt worth it.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 3: 30 August 2026 (Pondicherry Proposal) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Text Card -->
+          <div class="md:text-right md:pr-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-pink-300/35 hover:border-[#f6d38b]/60 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-pink-400/20 text-pink-200 border border-pink-300/35">
+                30 August 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Pondicherry • The Proposal
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                After all the missing you... love was always meant to be. Flowers, French Colony vibes, and the moment you said YES.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Polaroid -->
+          <div class="md:pl-8 flex justify-center md:justify-start">
+            <div class="polaroid w-full max-w-sm rotate-2" data-lightbox-trigger data-caption="The moment you said YES">
+              <div class="tape"></div>
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#d9889a] via-[#e9b3a7] to-[#7a3f57]">
+                <img
+                  id="img-proposal"
+                  src="images/proposal.png"
+                  alt="Pondicherry Proposal - 30 August 2026"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-[#fff4ea]">
+                  <svg class="w-10 h-10 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-9.5-8.5C.5 9.1 2.2 5 6 5c2.1 0 3.7 1.1 4.5 2.4C11.3 6.1 12.9 5 15 5c3.8 0 5.5 4.1 3.5 7.5C19 16.65 12 21 12 21z" />
+                  </svg>
+                  <span class="font-serif-display text-lg">30 Aug • Pondicherry</span>
+                  <span class="text-[11px] opacity-80 mt-1">Place images/proposal.png to display</span>
+                </div>
+                <label title="Preview a local photo" class="preview-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-[#f6d38b] flex items-center justify-center cursor-pointer backdrop-blur-sm border border-[#f6d38b]/30 transition" onclick="event.stopPropagation()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <input type="file" accept="image/*" class="hidden" data-target="img-proposal" />
+                </label>
+              </div>
+              <p class="font-handwritten text-2xl text-[#5a2f3e] text-center mt-3 leading-none">
+                The moment you said YES
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 4: 3 September 2026 (Birthday Badge) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Golden Birthday Badge -->
+          <div class="md:pr-8 order-2 md:order-1 flex justify-center md:justify-end">
+            <div class="glass-card rounded-3xl p-8 w-full max-w-xs text-center border-[#f6d38b]/45 relative overflow-hidden">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#f6d38b]/15 border border-[#f6d38b]/45 flex items-center justify-center shadow-[0_0_24px_rgba(246,211,139,0.3)]">
+                <!-- Glowing Candle SVG -->
+                <svg class="w-9 h-9 text-[#f6d38b]" viewBox="0 0 24 24" fill="none">
+                  <path class="flame-flicker" d="M12 2.5C12 2.5 14.6 5.2 14.6 7.1C14.6 8.5 13.4 9.7 12 9.7C10.6 9.7 9.4 8.5 9.4 7.1C9.4 5.2 12 2.5 12 2.5Z" fill="#f6d38b" />
+                  <rect x="9.5" y="10.5" width="5" height="9" rx="1.5" stroke="#f6d38b" stroke-width="1.6" />
+                  <line x1="6" y1="20.5" x2="18" y2="20.5" stroke="#f6d38b" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="font-serif-display text-2xl gold-glow-text font-semibold">3 September</div>
+              <div class="text-xs tracking-[0.22em] uppercase text-[#f4f1ea]/70 mt-1">A Star Was Born</div>
+            </div>
+          </div>
+
+          <!-- Right Text Card -->
+          <div class="md:pl-8 order-1 md:order-2">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-[#f6d38b]/15 text-[#f6d38b] border border-[#f6d38b]/30">
+                3 September 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Happy Birthday
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                Your first birthday with me — celebrating the brightest, sweetest soul I know.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 5: 18 October 2026 (Durga Puja) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Text Card -->
+          <div class="md:text-right md:pr-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-red-400/35 hover:border-[#f6d38b]/60 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-orange-500/20 text-amber-200 border border-orange-400/35">
+                18 October 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Kolkata • Durga Puja
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                Flying miles just to celebrate Puja with you. Every beat of the dhak, every prayer... brought me closer to you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Polaroid -->
+          <div class="md:pl-8 flex justify-center md:justify-start">
+            <div class="polaroid w-full max-w-sm -rotate-1" data-lightbox-trigger data-caption="Puja nights with you">
+              <div class="tape"></div>
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#8c1d18] via-[#d96b27] to-[#4a0f0e]">
+                <img
+                  id="img-durgapuja"
+                  src="images/durgapuja.png"
+                  alt="Durga Puja Kolkata - 18 October 2026"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-[#fde8b8]">
+                  <svg class="w-10 h-10 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z" />
+                  </svg>
+                  <span class="font-serif-display text-lg">18 Oct • Durga Puja</span>
+                  <span class="text-[11px] opacity-80 mt-1">Place images/durgapuja.png to display</span>
+                </div>
+                <label title="Preview a local photo" class="preview-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-[#f6d38b] flex items-center justify-center cursor-pointer backdrop-blur-sm border border-[#f6d38b]/30 transition" onclick="event.stopPropagation()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <input type="file" accept="image/*" class="hidden" data-target="img-durgapuja" />
+                </label>
+              </div>
+              <p class="font-handwritten text-2xl text-[#6e1c14] text-center mt-3 leading-none">
+                Puja nights with you
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 5.5: 28 November 2026 (My Birthday) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-24 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Golden Birthday Badge -->
+          <div class="md:pr-8 order-2 md:order-1 flex justify-center md:justify-end">
+            <div class="glass-card rounded-3xl p-8 w-full max-w-xs text-center border-[#f6d38b]/45 relative overflow-hidden">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#f6d38b]/15 border border-[#f6d38b]/45 flex items-center justify-center shadow-[0_0_24px_rgba(246,211,139,0.3)]">
+                <!-- Glowing Candle SVG -->
+                <svg class="w-9 h-9 text-[#f6d38b]" viewBox="0 0 24 24" fill="none">
+                  <path class="flame-flicker" d="M12 2.5C12 2.5 14.6 5.2 14.6 7.1C14.6 8.5 13.4 9.7 12 9.7C10.6 9.7 9.4 8.5 9.4 7.1C9.4 5.2 12 2.5 12 2.5Z" fill="#f6d38b" />
+                  <rect x="9.5" y="10.5" width="5" height="9" rx="1.5" stroke="#f6d38b" stroke-width="1.6" />
+                  <line x1="6" y1="20.5" x2="18" y2="20.5" stroke="#f6d38b" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="font-serif-display text-2xl gold-glow-text font-semibold">28 November</div>
+              <div class="text-xs tracking-[0.22em] uppercase text-[#f4f1ea]/70 mt-1">Best Gift Was You</div>
+            </div>
+          </div>
+
+          <!-- Right Text Card -->
+          <div class="md:pl-8 order-1 md:order-2">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-[#f6d38b]/15 text-[#f6d38b] border border-[#f6d38b]/30">
+                28 November 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                My Birthday
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                My first birthday with you by my side — the best wish that came true before I even blew out the candles.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MILESTONE 6: 10 - 16 December 2026 (Ooty & Coonoor) -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center mb-8 pl-14 md:pl-0 reveal-item">
+          <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-[#f6d38b] star-node z-10"></div>
+
+          <!-- Left Polaroid -->
+          <div class="md:pr-8 order-2 md:order-1 flex justify-center md:justify-end">
+            <div class="polaroid w-full max-w-sm rotate-2" data-lightbox-trigger data-caption="Cutiee & bullie">
+              <div class="tape"></div>
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#283c46] via-[#c47a44] to-[#1a2b2c]">
+                <img
+                  id="img-ooty"
+                  src="images/ooty.png"
+                  alt="Chennai to Ooty & Coonoor - December 2026"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-[#fbead1]">
+                  <svg class="w-10 h-10 mb-2 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 18l6-9 4 6 3-4 5 7H3z" />
+                  </svg>
+                  <span class="font-serif-display text-lg">10–16 Dec • Ooty Sunset</span>
+                  <span class="text-[11px] opacity-80 mt-1">Place images/ooty.png to display</span>
+                </div>
+                <label title="Preview a local photo" class="preview-upload-btn absolute bottom-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-[#f6d38b] flex items-center justify-center cursor-pointer backdrop-blur-sm border border-[#f6d38b]/30 transition" onclick="event.stopPropagation()">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <input type="file" accept="image/*" class="hidden" data-target="img-ooty" />
+                </label>
+              </div>
+              <p class="font-handwritten text-2xl text-[#253632] text-center mt-3 leading-none">
+                Cutiee & bullie
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Text Card -->
+          <div class="md:pl-8 order-1 md:order-2">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-300/25 hover:border-[#f6d38b]/60 transition-colors">
+              <span class="inline-block px-3 py-1 rounded-full text-xs tracking-wider uppercase mb-3 bg-emerald-400/15 text-amber-200 border border-emerald-300/30">
+                10 – 16 December 2026
+              </span>
+              <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#f6d38b] mb-3">
+                Chennai → Ooty & Coonoor
+              </h3>
+              <p class="text-[#f4f1ea]/85 text-sm sm:text-base leading-relaxed">
+                Because we started missing each other again. Mahabalipuram beaches, misty Ooty sunsets, Coonoor hills, and endless laughter.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINAL ANIMATED ENVELOPE (NEW YEAR'S LETTER) -->
+    <section class="px-5 pt-28 pb-24 text-center reveal-item">
+      <div class="max-w-xl mx-auto">
+        <span class="text-[#f6d38b] text-xs tracking-[0.25em] uppercase">One Last Note</span>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-semibold gold-glow-text mt-2 mb-4">
+          A Letter for 2027
+        </h2>
+        <p id="envelopeHint" class="text-[#f4f1ea]/70 text-sm mb-36 sm:mb-40">
+          Tap the golden wax seal to open your letter ✦
+        </p>
+
+        <div class="envelope-scene">
+          <div id="letterEnvelope" class="envelope" role="button" tabindex="0" aria-label="Open New Year letter">
+            <!-- Back -->
+            <div class="envelope-back"></div>
+
+            <!-- Sliding Letter -->
+            <div class="envelope-letter">
+              <p class="font-serif-display text-xl sm:text-2xl font-semibold text-[#7a5219] mb-2">
+                Happy New Year, Cutiee!
+              </p>
+              <p class="text-xs sm:text-[13px] leading-relaxed text-[#3a3026]">
+                Here's to us — to every flight, every sunset, every silly laugh, and every mile we crossed in 2026. You made this year unforgettable. I can't wait to write 2027 with you. Happy New Year, Cutiee! ❤️
+              </p>
+            </div>
+
+            <!-- Front Fold SVG -->
+            <svg class="envelope-front" viewBox="0 0 360 230" preserveAspectRatio="none">
+              <path d="M0,0 L180,122 L0,230 Z" fill="#172042" stroke="rgba(246,211,139,0.22)" stroke-width="1" />
+              <path d="M360,0 L180,122 L360,230 Z" fill="#141d3c" stroke="rgba(246,211,139,0.22)" stroke-width="1" />
+              <path d="M0,230 L180,115 L360,230 Z" fill="#1b264e" stroke="rgba(246,211,139,0.35)" stroke-width="1.2" />
+            </svg>
+
+            <!-- Top Flap SVG -->
+            <svg class="envelope-flap" viewBox="0 0 360 230" preserveAspectRatio="none">
+              <path d="M0,0 L360,0 L180,126 Z" fill="#202c59" stroke="rgba(246,211,139,0.45)" stroke-width="1.5" />
+            </svg>
+
+            <!-- Golden Wax Seal -->
+            <div class="wax-seal">
+              <span class="text-[#3e2908] text-lg font-serif-display font-bold">♥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="border-t border-[#f6d38b]/15 py-10 px-5 text-center">
+      <p class="text-[#f4f1ea]/75 text-sm tracking-wide mb-4">
+        Made with love • 2026 → 2027
+      </p>
+      <a href="#top" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#f6d38b]/30 text-[#f6d38b] text-xs uppercase tracking-[0.2em] hover:bg-[#f6d38b]/10 transition-colors">
+        <span>Back to Top</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
+    </footer>
+  </main>
+
+  <!-- 4. INTERACTIVE POLAROID LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/88 backdrop-blur-md p-4 sm:p-8">
+    <button id="closeLightboxBtn" type="button" aria-label="Close lightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-[#f6d38b] border border-[#f6d38b]/35 flex items-center justify-center transition cursor-pointer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="bg-[#fbf8f1] p-3 sm:p-4 pb-10 sm:pb-12 rounded-md max-w-3xl w-full shadow-2xl text-center">
+      <div class="max-h-[70vh] overflow-hidden rounded-sm bg-[#0f1630] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Expanded memory" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+      <p id="lightboxCaption" class="font-handwritten text-3xl text-[#2d2219] mt-4"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------
+       * 1. Background Starfield Canvas
+       * ----------------------------------------- */
+      const starCanvas = document.getElementById('starCanvas');
+      const sCtx = starCanvas.getContext('2d');
+      let stars = [];
+
+      function resizeStarCanvas() {
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+        const starCount = Math.min(180, Math.floor((starCanvas.width * starCanvas.height) / 8000));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: (Math.random() * 0.015 + 0.005) * (Math.random() > 0.5 ? 1 : -1)
+        }));
+      }
+
+      function animateSky() {
+        sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.alpha += st.speed;
+          if (st.alpha <= 0.1 || st.alpha >= 1) st.speed *= -1;
+          sCtx.beginPath();
+          sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(246, 211, 139, ${Math.max(0.1, Math.min(1, st.alpha))})`;
+          sCtx.fill();
+        }
+        requestAnimationFrame(animateSky);
+      }
+
+      /* -----------------------------------------
+       * 2. Sparkle / Confetti Burst Canvas
+       * ----------------------------------------- */
+      const burstCanvas = document.getElementById('sparkleBurstCanvas');
+      const bCtx = burstCanvas.getContext('2d');
+      let burstParticles = [];
+      const burstColors = ['#f6d38b', '#ffbf69', '#f7e7ce', '#f2b5c4', '#ffffff'];
+
+      function resizeBurstCanvas() {
+        burstCanvas.width = window.innerWidth;
+        burstCanvas.height = window.innerHeight;
+      }
+
+      function triggerSparkleBurst(x, y, count = 80) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 2;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: Math.random() * 3.5 + 1.5,
+            alpha: 1,
+            decay: Math.random() * 0.015 + 0.01,
+            color: burstColors[Math.floor(Math.random() * burstColors.length)]
+          });
+        }
+      }
+
+      function animateBurst() {
+        bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          bCtx.globalAlpha = p.alpha;
+          bCtx.beginPath();
+          bCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          bCtx.fillStyle = p.color;
+          bCtx.fill();
+        }
+        bCtx.globalAlpha = 1;
+        requestAnimationFrame(animateBurst);
+      }
+
+      /* -----------------------------------------
+       * 2.5. Splash Screen Firecrackers & Sparkles
+       * ----------------------------------------- */
+      const fireworksCanvas = document.getElementById('fireworksCanvas');
+      const fCtx = fireworksCanvas.getContext('2d');
+      let rockets = [];
+      let sparks = [];
+      let fireworksActive = true;
+      let lastLaunchTime = 0;
+
+      const fireworkColors = [
+        '#f6d38b', // gold
+        '#ffbf69', // warm amber
+        '#f7e7ce', // champagne
+        '#f2b5c4'  // soft rose-gold
+      ];
+
+      function resizeFireworksCanvas() {
+        fireworksCanvas.width = window.innerWidth;
+        fireworksCanvas.height = window.innerHeight;
+      }
+
+      function launchRocket() {
+        const x = fireworksCanvas.width * (0.15 + Math.random() * 0.7);
+        const targetY = fireworksCanvas.height * (0.15 + Math.random() * 0.35);
+        rockets.push({
+          x,
+          y: fireworksCanvas.height + 10,
+          targetY,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(Math.random() * 3.5 + 7.5),
+          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+          trail: []
+        });
+      }
+
+      function explodeRocket(x, y, baseColor) {
+        const count = 48 + Math.floor(Math.random() * 26);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const speed = Math.random() * 4.2 + 1.2;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.011,
+            size: Math.random() * 2.2 + 1.2,
+            color: Math.random() > 0.25 ? baseColor : fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+            trail: []
+          });
+        }
+      }
+
+      function animateFireworks(time) {
+        if (!fireworksActive) return;
+
+        // Soft fade trail on the splash canvas without hiding underlying stars
+        fCtx.globalCompositeOperation = 'destination-out';
+        fCtx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+        fCtx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+        fCtx.globalCompositeOperation = 'lighter';
+
+        // Launch a new firework every 700–1200ms
+        if (time - lastLaunchTime > 700 + Math.random() * 500) {
+          launchRocket();
+          lastLaunchTime = time;
+        }
+
+        // Update rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.06;
+
+          fCtx.beginPath();
+          for (let j = 0; j < r.trail.length; j++) {
+            const t = r.trail[j];
+            if (j === 0) fCtx.moveTo(t.x, t.y);
+            else fCtx.lineTo(t.x, t.y);
+          }
+          fCtx.strokeStyle = r.color;
+          fCtx.lineWidth = 2;
+          fCtx.stroke();
+
+          fCtx.beginPath();
+          fCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          fCtx.fillStyle = '#fff6e0';
+          fCtx.fill();
+
+          if (r.y <= r.targetY || r.vy >= 0) {
+            explodeRocket(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update bursting sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.trail.push({ x: sp.x, y: sp.y });
+          if (sp.trail.length > 5) sp.trail.shift();
+
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.055; // smooth gravity
+          sp.vx *= 0.985;
+          sp.vy *= 0.985;
+          sp.alpha -= sp.decay;
+
+          if (sp.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          fCtx.globalAlpha = sp.alpha;
+          fCtx.beginPath();
+          for (let j = 0; j < sp.trail.length; j++) {
+            const t = sp.trail[j];
+            if (j === 0) fCtx.moveTo(t.x, t.y);
+            else fCtx.lineTo(t.x, t.y);
+          }
+          fCtx.strokeStyle = sp.color;
+          fCtx.lineWidth = sp.size;
+          fCtx.stroke();
+
+          fCtx.beginPath();
+          fCtx.arc(sp.x, sp.y, sp.size * 0.75, 0, Math.PI * 2);
+          fCtx.fillStyle = '#fff8eb';
+          fCtx.fill();
+        }
+
+        fCtx.globalAlpha = 1;
+        fCtx.globalCompositeOperation = 'source-over';
+        requestAnimationFrame(animateFireworks);
+      }
+
+      /* -----------------------------------------
+       * 3. Opening Splash Screen Handler
+       * ----------------------------------------- */
+      const splashScreen = document.getElementById('splashScreen');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+
+      openGiftBtn.addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        triggerSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
+        setTimeout(() => {
+          splashScreen.classList.add('hidden-splash');
+          document.body.classList.remove('locked');
+          fireworksActive = false;
+        }, 260);
+      });
+
+      /* -----------------------------------------
+       * 4. Real-Time "Time Together" Counter
+       *    Since 30 August 2026 00:00:00 IST (+05:30)
+       * ----------------------------------------- */
+      const startTimestamp = new Date('2026-08-30T00:00:00+05:30').getTime();
+      const elDays = document.getElementById('countDays');
+      const elHours = document.getElementById('countHours');
+      const elMinutes = document.getElementById('countMinutes');
+      const elSeconds = document.getElementById('countSeconds');
+
+      function updateCounter() {
+        const now = Date.now();
+        const diff = Math.max(0, now - startTimestamp);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      /* -----------------------------------------
+       * 5. Scroll-Reveal via IntersectionObserver
+       * ----------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+
+      /* -----------------------------------------
+       * 6. Local Image Preview (Camera Icon)
+       * ----------------------------------------- */
+      document.querySelectorAll('input[type="file"][data-target]').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const targetId = input.getAttribute('data-target');
+          const img = document.getElementById(targetId);
+          if (!img) return;
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            img.src = ev.target.result;
+            img.style.display = 'block';
+            if (img.nextElementSibling) {
+              img.nextElementSibling.style.display = 'none';
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      /* -----------------------------------------
+       * 7. Interactive Polaroid Lightbox Modal
+       * ----------------------------------------- */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function openLightbox(src, caption) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-lightbox-trigger]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const img = card.querySelector('img');
+          if (img && img.style.display !== 'none' && img.getAttribute('src')) {
+            openLightbox(img.src, card.getAttribute('data-caption'));
+          }
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* -----------------------------------------
+       * 8. Animated Wax-Sealed Envelope
+       * ----------------------------------------- */
+      const letterEnvelope = document.getElementById('letterEnvelope');
+      const envelopeHint = document.getElementById('envelopeHint');
+      let hasOpenedLetter = false;
+
+      function toggleEnvelope() {
+        const isOpen = letterEnvelope.classList.toggle('open');
+        if (isOpen) {
+          envelopeHint.textContent = 'Tap again to tuck the letter back in ✦';
+          if (!hasOpenedLetter) {
+            const rect = letterEnvelope.getBoundingClientRect();
+            triggerSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 100);
+            hasOpenedLetter = true;
+          }
+        } else {
+          envelopeHint.textContent = 'Tap the golden wax seal to open your letter ✦';
+        }
+      }
+
+      letterEnvelope.addEventListener('click', toggleEnvelope);
+      letterEnvelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleEnvelope();
+        }
+      });
+
+      /* -----------------------------------------
+       * 9. Initialize on Window Load & Resize
+       * ----------------------------------------- */
+      window.addEventListener('resize', () => {
+        resizeStarCanvas();
+        resizeBurstCanvas();
+        resizeFireworksCanvas();
+      });
+
+      window.onload = function () {
+        resizeStarCanvas();
+        resizeBurstCanvas();
+        resizeFireworksCanvas();
+        requestAnimationFrame(animateSky);
+        requestAnimationFrame(animateBurst);
+        requestAnimationFrame(animateFireworks);
+      };
+    })();
+  </script>
+</body>
+</html>
